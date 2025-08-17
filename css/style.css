@@ -1,0 +1,390 @@
+/* Start Global Variables */
+* {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  --main-color: #10cab7;
+}
+
+:root {
+  --main-transition-duration: 0.3s;
+}
+
+body {
+  font-family: "Open Sans", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.container {
+  padding-left: 10px;
+  padding-right: 10px;
+  margin: auto;
+}
+
+a {
+  text-decoration: none;
+  color: black;
+}
+
+a:visited {
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Small Screens */
+@media (min-width: 768px) {
+  .container {
+    width: 750px;
+  }
+}
+
+/* Medium Screens */
+@media (min-width: 992px) {
+  .container {
+    width: 970px;
+  }
+}
+
+/* Large Screens */
+@media (min-width: 1200px) {
+  .container {
+    width: 1170px;
+  }
+}
+
+@media (min-width: 1500px) {
+  .container {
+    width: 1480px;
+  }
+}
+
+/* End Global Variables */
+
+.overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  left: 0;
+}
+
+/* Start Header */
+.header {
+  background-color: #1f1f1f;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  gap: 5px;
+  padding-block: 6px;
+}
+
+.header .menu {
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  display: none;
+}
+
+.header .menu .mini-menu {
+  cursor: pointer;
+}
+
+.header .menu .glass2 .media-glass {
+  transform: scaleX(-1);
+}
+
+.header .links .glass2 a:hover {
+  border-bottom: none;
+}
+
+.header .links .glass2 {
+  display: none;
+}
+
+@media (max-width: 992px) {
+  .header .menu {
+    display: inline-flex;
+  }
+}
+
+.header .links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
+}
+
+@media (max-width: 992px) {
+  .header .links .glass2 {
+    display: block;
+    order: 1;
+  }
+}
+
+.header .links a {
+  font-size: 16px;
+  border-bottom: 2px solid transparent;
+  color: white;
+}
+
+.header .links a:hover {
+  border-bottom-color: white;
+}
+
+@media (max-width: 768px) {
+  .header .links {
+    gap: 14px;
+    margin-inline: 0;
+    font-size: 8px;
+  }
+}
+
+.header .links .visual-studio a {
+  font-size: 22px;
+  font-weight: 600;
+  display: block;
+  position: relative;
+}
+
+.header .links .visual-studio a::before {
+  content: "";
+  height: 100%;
+  width: 2px;
+  background-color: white;
+  position: absolute;
+  left: -20px;
+}
+
+.header .links .visual-studio-button {
+  border: solid 2px #c599db;
+  border-radius: 4px;
+  padding: 10px 8px;
+}
+
+.header .links .visual-studio-button.white-variant {
+  border: solid 1px white;
+  font-weight: 600;
+}
+
+.header .links .microsoft-logo img {
+  width: 168px;
+}
+
+@media (max-width: 768px) {
+  .header .links .microsoft-logo img {
+    width: 99px;
+  }
+}
+
+.header .links .glass {
+  transform: scaleX(-1);
+}
+
+.header .links .user i {
+  font-size: 28px;
+}
+
+.header .links .user-link:hover,
+.header .links .microsoft-logo a:hover {
+  border-bottom: none;
+}
+.header .links .has-sub-menu {
+  position: relative;
+}
+
+.header .links .has-sub-menu .mini-menu {
+  position: absolute;
+  background-color: #1f1f1f;
+  top: 48px;
+  width: 255px;
+  border-radius: 0 0 20px 20px;
+  display: none;
+  opacity: 0;
+  z-index: 2;
+}
+
+.header .links .has-sub-menu .mini-menu.active {
+  display: block;
+  animation: fade 0.3s 0.01s forwards;
+}
+
+@keyframes fade {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.2;
+  }
+  40% {
+    opacity: 0.4;
+  }
+  60% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.header .links .has-sub-menu .mini-menu li {
+  font-size: 13px;
+  padding: 20px 20px;
+  margin-bottom: 2px;
+}
+
+.header .links .has-sub-menu .mini-menu a {
+  position: relative;
+}
+
+.header .links .has-sub-menu .mini-menu a::before {
+  content: "";
+  height: 2px;
+  width: 100%;
+  background-color: #c49bd3;
+  position: absolute;
+  bottom: -8px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: 0.3s ease-in-out;
+}
+
+.header .links .has-sub-menu .mini-menu a:hover {
+  border-bottom: none;
+}
+
+.header .links .has-sub-menu .mini-menu a:hover::before {
+  transform: scaleX(100%);
+}
+
+.header .links .has-sub-menu .mini-menu.dev-tools {
+  width: 624px;
+  display: flex;
+}
+.header .links .has-sub-menu .mini-menu.dev-tools .vs2-headers {
+  color: white;
+  padding: 2px;
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  margin-left: 26px;
+}
+.header .links .has-sub-menu .mini-menu.dev-tools .vs2-headers.sec-vs {
+  margin-left: 42px;
+}
+.header .links .has-sub-menu .mini-menu.dev-tools .vs2-headers .vs2-heading {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.header .links .has-sub-menu .mini-menu.dev-tools .vs2-headers img {
+  width: 38px;
+}
+.header .links .has-sub-menu .mini-menu.dev-tools a {
+  align-items: center;
+  font-size: 15px;
+}
+.header .links .has-sub-menu .mini-menu .minimal-menu-one {
+  display: flex;
+  margin-left: 55px;
+}
+
+.header .links .has-sub-menu .vs-code-sep::before {
+  content: "";
+  height: 96%;
+  width: 1px;
+  background-color: #585858;
+  position: absolute;
+  left: 341px;
+  top: 1px;
+}
+.header .links .has-sub-menu .mini-menu .sec-vs-menu a::before {
+  background-color: #38a9e1;
+}
+
+.header .links .has-sub-menu .mini-menu.all-microsoft {
+  width: 1098px;
+  right: 72px;
+}
+.header .links .has-sub-menu .mini-menu.all-microsoft span {
+  color: white;
+}
+
+.header .links .has-sub-menu .mini-menu.all-microsoft .header-lines ul {
+  display: flex;
+  gap: 14px;
+}
+.header .links .has-sub-menu .mini-menu.all-microsoft .header-content {
+  display: flex;
+  gap: 94px;
+  padding: 3px 6px;
+}
+.header .links .has-sub-menu .mini-menu.all-microsoft .header-content span {
+  font-weight: 700;
+  font-size: 15px;
+  margin-left: 20px;
+  display: inline-block;
+  margin-block: 23px;
+}
+.header .links .has-sub-menu .mini-menu.all-microsoft .header-content a {
+  font-size: 14px;
+}
+.header .all-microsoft .view-site-map {
+  border: none;
+  display: inline-block;
+  margin-bottom: 16px;
+  text-align: center;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.header .links .chevron {
+  font-size: 8px;
+  color: white;
+  margin-left: 3px;
+}
+.header .links .chevron-btn {
+  all: unset;
+  cursor: pointer;
+}
+
+@media (max-width: 992px) {
+  .header .links li {
+    display: none;
+  }
+
+  .header .links .microsoft-logo {
+    display: block;
+    order: 2;
+  }
+
+  .header .links .user {
+    display: block;
+    order: 3;
+  }
+}
+
+@media (max-width: 768px) {
+  .header .links .user i {
+    font-size: 22px;
+  }
+}
+
+/* End Header */
